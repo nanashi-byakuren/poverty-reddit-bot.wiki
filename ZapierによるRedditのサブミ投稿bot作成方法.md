@@ -34,9 +34,81 @@
 
 <img src="https://user-images.githubusercontent.com/78057723/116847607-d7d8a900-ac25-11eb-98e4-d143b9262075.png" width="320">
 
-1. RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
+(1) RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
 <img src="https://user-images.githubusercontent.com/78057723/116847700-09517480-ac26-11eb-9a5b-38f72fbd4f38.png" width="320">
 
-1. フィードの追加にて「フィードURL」「チャンネルへの投稿」を設定すると、対象のRSSからだいたい15分おきにチャンネルに対してリンクを投稿するようになるので、しばらく待ってみてリンク投稿ができることを確認する。
+(2) フィードの追加にて「フィードURL」「チャンネルへの投稿」を設定すると、対象のRSSからだいたい15分おきにチャンネルに対してリンクを投稿するようになるので、しばらく待ってみてリンク投稿ができることを確認する。
 
 ここまでを実行しても個人用Slackなので、誰も見てないし困らない。Slackの設定は以上。
+
+## Zapier導入
+
+- Zapierでアカウントを作る　→　https://zapier.com
+  - アカウントを作ると、zapというものが作れる。zapは要は自動化用のタスクのこと。
+
+zapの作成からアクションを検索して以下のようにタスクを連結させる
+- (1) Trigger (=New Message Posted to Channel in Slack) ... Slackにメッセージが投稿されたら起動
+- (2) Action (=Run Python) ... Pythonで要らないテキストを削る)
+- (3) Action (=New Link Post in Reddit) ...Redditにサブミを投稿
+
+上記設定を次に詳細に書く
+
+### Trigger (=New Message Posted to Channel in Slack)
+
+(1) Zapierのトリガーにて「New Message Posted to Channel in Slack」を選ぶ
+画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
+
+(1-a) Choose app & event 
+検索窓からSlackを検索、Trigger eventの部分は「New Message Posted to Channel」を選ぶ（もしかしたら最初から選ばれているかも）
+これはSlackのチャンネルにメッセージがPOSTされたときのイベントを意味する。
+(1-b) Choose account
+利用する個人用のSlackを設定する。初回の場合、Slackへのログインを求められるので実施する。
+(1-c) Setup trigger
+Channel: zapierが監視するチャンネル名を設定する（**重要**）
+Trigger For Bot Messages?: yes
+(1-d) Test trigger
+上記設定をテストできる。うまく連携できていればSlackにあるメッセージをzapier上で見られる。
+うまく連携できていれば「Continue」ボタンを押して続行
+
+
+### Action (=Run Python)
+
+(2) Zapierのトリガーにて「Run Python」を選ぶ
+↑上記名前で検索する。
+ここではSlack投稿されたリンクからタイトルとURLを抽出している、そしてちょっとコードを書く必要があるのですみません。。。
+
+※ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで、自分は
+GoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要がありました。
+
+(1-a) Choose app & event 
+検索窓からRedditを検索、Trigger eventの部分は「Code by zapier」、Action eventは「Run Python」を選ぶ
+これはZapierのタスクの中で前の結果を受け取ってPythonで加工して次のタスクに出力することを意味する。
+(1-b) Setup action
+Input data: 名称に「text」を指定して、選択肢から「Text」を選ぶ（要はSlackに投稿された文字列そのままをPythonに渡す）
+Code: 以下リンクの「import」〜「output」までをコピペする
+
+(1-c) Test trigger
+上記設定をテストできる。
+
+### Action (=New Link Post in Reddit)
+(3) Zapierのトリガーにて「New Link Post in Reddit」を選ぶ
+画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
+
+(1-a) Choose app & event 
+検索窓からRedditを検索、Trigger eventの部分は「New link post」を選ぶ
+これはRedditの特定のサブレディットにサブミをPOSTすることを意味する。
+(1-b) Choose account
+利用するbot用のRedditアカウントを設定する。初回の場合、Redditへのログインを求められるので実施する。
+(1-c) Setup action
+Title: サブミのタイトル指定、前のアクションで取得できたものが選択できる
+Subreddit: 投稿したいサブレディット名称
+Url: リンクポストのサブミのURL指定、前のアクションで取得できたものが選択できる
+(1-d) Test trigger
+上記設定をテストできる。うまく連携できていれば上記で設定したサブレディットに投稿できる。
+
+**注意**
+- ここで初めてRedditへの投稿がマジで発生するので注意すること
+- 最初はユーザープロフィールかテスト用サブミへの投稿でテストしよう
+
+うまく連携できていれば「Turn on zap」ボタンを押して、このZap（自動化タスク）を有効化する。
+zapier設定以上ここまで
