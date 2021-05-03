@@ -75,7 +75,7 @@ zapの作成からアクションを検索して以下のようにタスクを�
   - **Trigger For Bot Messages?** : yes
 - (1-d) Test trigger
   - 上記設定をテストできる。うまく連携できていればSlackにあるメッセージをzapier上で見られる。
-  - うまく連携できていれば**「Continue」**t bv ボタンを押して続行
+  - うまく連携できていれば **「Continue」** ボタンを押して続行
 
 ### Action (=Run Python)
 
