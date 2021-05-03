@@ -115,7 +115,8 @@ output = [{'title': html.unescape(title), 'url': opener.open(req).geturl()}]  # 
   - 上記設定をテストできる。
 
 ### Action (=New Link Post in Reddit)
-- (3) Zapierのトリガーにて「New Link Post in Reddit」を選ぶ
+
+- Zapierのトリガーにて「New Link Post in Reddit」を選ぶ
   - 画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
 
 - (1-a) Choose app & event 
@@ -136,3 +137,9 @@ output = [{'title': html.unescape(title), 'url': opener.open(req).geturl()}]  # 
 
 うまく連携できていれば「Turn on zap」ボタンを押して、このZap（自動化タスク）を有効化する。
 zapier設定以上ここまで
+
+## Reddit投稿
+
+- ここまでがしっかり設定できていればRSSの内容をRedditにそのまま定期的にPOSTする仕組みができる
+- 最初は「Action (=New Link Post in Reddit)」の(1-c)の部分で投稿したいサブレディット名称をテスト用にしておくことを強くおすすめする
+- うまく動き出して、もうOKだとわかったら上記設定を本番向け（newsokurにするなど）にしてzapを起動する
