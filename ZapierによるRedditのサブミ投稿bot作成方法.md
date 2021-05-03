@@ -30,11 +30,12 @@
 - 以下のリンクを見て個人用のSlackアカウントを作成する
   - [Slackをはじめたい方へ。アカウント開設からチャンネル、アプリケーション設定まで](https://wakupaku.hmup.jp/blog/0)
 
-導入出来たらSlackのアプリ一覧部分にRSSというものがあるので、「インストール」を実行（以下、参考画像）
+- 導入出来たらSlackのアプリ一覧部分にRSSというものがあるので、「インストール」を実行（以下、参考画像）
 
 <img src="https://user-images.githubusercontent.com/78057723/116847607-d7d8a900-ac25-11eb-98e4-d143b9262075.png" width="320">
 
-(1) RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
+- (1) RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
+
 <img src="https://user-images.githubusercontent.com/78057723/116847700-09517480-ac26-11eb-9a5b-38f72fbd4f38.png" width="320">
 
 (2) フィードの追加にて「フィードURL」「チャンネルへの投稿」を設定すると、対象のRSSからだいたい15分おきにチャンネルに対してリンクを投稿するようになるので、しばらく待ってみてリンク投稿ができることを確認する。
@@ -59,16 +60,16 @@ zapの作成からアクションを検索して以下のようにタスクを�
 画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
 
 - (1-a) Choose app & event 
-  - 検索窓からSlackを検索、Trigger eventの部分は**「New Message Posted to Channel」**を選ぶ（もしかしたら最初から選ばれているかも）
+  - 検索窓からSlackを検索、Trigger eventの部分は **「New Message Posted to Channel」** を選ぶ（もしかしたら最初から選ばれているかも）
   - これはSlackのチャンネルにメッセージがPOSTされたときのイベントを意味する。
 - (1-b) Choose account
   - 利用する個人用のSlackを設定する。初回の場合、Slackへのログインを求められるので実施する。
 - (1-c) Setup trigger
-  - **Channel**: zapierが監視するチャンネル名を設定する（**重要**）
-  - **Trigger For Bot Messages?**: yes
+  - **Channel**: zapierが監視するチャンネル名を設定する（ **重要** ）
+  - **Trigger For Bot Messages?** : yes
 - (1-d) Test trigger
   - 上記設定をテストできる。うまく連携できていればSlackにあるメッセージをzapier上で見られる。
-  - うまく連携できていれば**「Continue」**ボタンを押して続行
+  - うまく連携できていれば**「Continue」**t bv ボタンを押して続行
 
 ### Action (=Run Python)
 
@@ -79,7 +80,7 @@ zapの作成からアクションを検索して以下のようにタスクを�
 ※ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで、自分はGoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要がありました。
 
 - (1-a) Choose app & event 
-  - 検索窓からRedditを検索、Trigger eventの部分は**「Code by zapier」**、Action eventは**「Run Python」**を選ぶ
+  - 検索窓からRedditを検索、Trigger eventの部分は **「Code by zapier」** 、Action eventは **「Run Python」** を選ぶ
   - これはZapierのタスクの中で前の結果を受け取ってPythonで加工して次のタスクに出力することを意味する。
 - (1-b) Setup action
   - Input data: 名称に「text」を指定して、選択肢から「Text」を選ぶ（要はSlackに投稿された文字列そのままをPythonに渡す）
