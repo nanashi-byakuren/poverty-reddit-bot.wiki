@@ -64,8 +64,8 @@ zapの作成からアクションを検索して以下のようにタスクを�
 
 ### Trigger (=New Message Posted to Channel in Slack)
 
-(1) Zapierのトリガーにて「New Message Posted to Channel in Slack」を選ぶ
-画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
+- Zapierのトリガーにて「New Message Posted to Channel in Slack」を選ぶ
+  - 画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
 
 - (1-a) Choose app & event 
   - 検索窓からSlackを検索、Trigger eventの部分は **「New Message Posted to Channel」** を選ぶ（もしかしたら最初から選ばれているかも）
@@ -81,32 +81,34 @@ zapの作成からアクションを検索して以下のようにタスクを�
 
 ### Action (=Run Python)
 
-(2) Zapierのトリガーにて「Run Python」を選ぶ
-↑上記名前で検索する。
-ここではSlack投稿されたリンクからタイトルとURLを抽出している、そしてちょっとコードを書く必要があるのですみません。。。
+- Zapierのトリガーにて「Run Python」を選ぶ
+  - 画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
+  - ここではSlack投稿されたリンクからタイトルとURLを抽出している、そしてちょっとコードを書く必要があるのですみません。。。
 
-※ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで、自分はGoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要がありました。
+- ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで
+- GoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要があります
 
 - (1-a) Choose app & event 
   - 検索窓からRedditを検索、Trigger eventの部分は **「Code by zapier」** 、Action eventは **「Run Python」** を選ぶ
   - これはZapierのタスクの中で前の結果を受け取ってPythonで加工して次のタスクに出力することを意味する。
 - (1-b) Setup action
   - Input data: 名称に「text」を指定して、選択肢から「Text」を選ぶ（要はSlackに投稿された文字列そのままをPythonに渡す）
-  - Code: 以下の「import」〜「output」までをコピペする
+  - Code: 以下の「import」〜「output」までをコピペする、ソースコードの説明をコメントで記載する
+
 ```python
 import urllib.request
 import re
 import html
 
-text = input_data["text"]
-regex = re.compile(r"([^>]*)?oc=.([^>]*)>")
-short_url = regex.match(text).group(1)
-title = regex.match(text).group(2)
+text = input_data["text"]                   # input_data はzapier側の連想配列なので、その「text」を取り出す
+regex = re.compile(r"([^>]*)?oc=.([^>]*)>") # テキストからタイトルとURLを抜き出す正規表現
+short_url = regex.match(text).group(1)      # 正規表現で抜き出した短縮URL部分を変数に設定
+title = regex.match(text).group(2)          # 正規表現で抜き出したタイトル部分を変数に設定
 
 opener = urllib.request.build_opener()
-req = urllib.request.Request(short_url)
+req = urllib.request.Request(short_url)     # 短縮URLを実際のURLに変換する準備
 
-output = [{'title': html.unescape(title), 'url': opener.open(req).geturl()}]
+output = [{'title': html.unescape(title), 'url': opener.open(req).geturl()}]  # 後続タスクにタイトルとURLを渡してる
 ```
 
 - (1-c) Test trigger
