@@ -35,6 +35,12 @@
 <img src="https://user-images.githubusercontent.com/78057723/116847607-d7d8a900-ac25-11eb-98e4-d143b9262075.png" width="320">
 
 - (1) RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
+  - RSSのサンプルとして下記のようなGoogle NewsのRSSのURLを紹介しておきます(参考: [Google News Rss(API)](https://qiita.com/KMD/items/872d8f4eed5d6ebf5df1))
+  - `https://news.google.com/news/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP%3Aja&oc=11`
+  - `https://news.google.com/news/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP%3Aja&oc=11`
+  - `https://news.google.com/news/rss/headlines/section/topic/POLITICS?hl=ja&gl=JP&ceid=JP%3Aja&oc=11`
+  - `https://news.google.com/news/rss/headlines/section/topic/SCIENCE?hl=ja&gl=JP&ceid=JP%3Aja&oc=11`
+  - `https://news.google.com/news/rss/headlines/section/topic/ENTERTAINMENT?hl=ja&gl=JP&ceid=JP%3Aja&oc=11`
 
 <img src="https://user-images.githubusercontent.com/78057723/116847700-09517480-ac26-11eb-9a5b-38f72fbd4f38.png" width="320">
 
