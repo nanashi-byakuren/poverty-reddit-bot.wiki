@@ -1,0 +1,1 @@
+# ZapierによるRedditのサブミ投稿bot作成方法
