@@ -59,16 +59,16 @@ zapの作成からアクションを検索して以下のようにタスクを�
 画面の「＋」ボタンを押すと検索窓が出てくるので、↑上記名前で検索する。
 
 - (1-a) Choose app & event 
-  - 検索窓からSlackを検索、Trigger eventの部分は「New Message Posted to Channel」を選ぶ（もしかしたら最初から選ばれているかも）
+  - 検索窓からSlackを検索、Trigger eventの部分は**「New Message Posted to Channel」**を選ぶ（もしかしたら最初から選ばれているかも）
   - これはSlackのチャンネルにメッセージがPOSTされたときのイベントを意味する。
 - (1-b) Choose account
   - 利用する個人用のSlackを設定する。初回の場合、Slackへのログインを求められるので実施する。
 - (1-c) Setup trigger
-  - Channel: zapierが監視するチャンネル名を設定する（**重要**）
-  - Trigger For Bot Messages?: yes
+  - **Channel**: zapierが監視するチャンネル名を設定する（**重要**）
+  - **Trigger For Bot Messages?**: yes
 - (1-d) Test trigger
   - 上記設定をテストできる。うまく連携できていればSlackにあるメッセージをzapier上で見られる。
-  - うまく連携できていれば「Continue」ボタンを押して続行
+  - うまく連携できていれば**「Continue」**ボタンを押して続行
 
 ### Action (=Run Python)
 
@@ -76,15 +76,30 @@ zapの作成からアクションを検索して以下のようにタスクを�
 ↑上記名前で検索する。
 ここではSlack投稿されたリンクからタイトルとURLを抽出している、そしてちょっとコードを書く必要があるのですみません。。。
 
-※ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで、自分は
-GoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要がありました。
+※ここでやりたいことは、(1)のイベントに存在する記事タイトルとURLを抜きとることで、自分はGoogleNewsをニュースソースにしてたのでSlackに投稿された文字列を加工する必要がありました。
 
 - (1-a) Choose app & event 
-  - 検索窓からRedditを検索、Trigger eventの部分は「Code by zapier」、Action eventは「Run Python」を選ぶ
+  - 検索窓からRedditを検索、Trigger eventの部分は**「Code by zapier」**、Action eventは**「Run Python」**を選ぶ
   - これはZapierのタスクの中で前の結果を受け取ってPythonで加工して次のタスクに出力することを意味する。
 - (1-b) Setup action
   - Input data: 名称に「text」を指定して、選択肢から「Text」を選ぶ（要はSlackに投稿された文字列そのままをPythonに渡す）
-  - Code: 以下リンクの「import」〜「output」までをコピペする
+  - Code: 以下の「import」〜「output」までをコピペする
+```python
+import urllib.request
+import re
+import html
+
+text = input_data["text"]
+regex = re.compile(r"([^>]*)?oc=.([^>]*)>")
+short_url = regex.match(text).group(1)
+title = regex.match(text).group(2)
+
+opener = urllib.request.build_opener()
+req = urllib.request.Request(short_url)
+
+output = [{'title': html.unescape(title), 'url': opener.open(req).geturl()}]
+```
+
 - (1-c) Test trigger
   - 上記設定をテストできる。
 
