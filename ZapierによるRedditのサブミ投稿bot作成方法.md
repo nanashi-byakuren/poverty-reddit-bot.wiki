@@ -58,6 +58,8 @@ zapの作成からアクションを検索して以下のようにタスクを�
 - (2) Action (=Run Python) ... Pythonで要らないテキストを削る)
 - (3) Action (=New Link Post in Reddit) ...Redditにサブミを投稿
 
+<img src="https://user-images.githubusercontent.com/78057723/116873237-4b90ab00-ac52-11eb-95b4-d9302146fd6b.png" width="640">
+
 上記設定を次に詳細に書く
 
 ### Trigger (=New Message Posted to Channel in Slack)
