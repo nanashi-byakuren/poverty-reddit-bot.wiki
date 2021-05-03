@@ -32,10 +32,10 @@
 
 導入出来たらアプリ一覧部分にRSSというものがあるので、「インストール」を実行（以下、参考画像）
 
-![image](https://user-images.githubusercontent.com/78057723/116847607-d7d8a900-ac25-11eb-98e4-d143b9262075.png)
+<img src="https://user-images.githubusercontent.com/78057723/116847607-d7d8a900-ac25-11eb-98e4-d143b9262075.png" width="320">
 
 1. RSSの設定画面でフィードの取得対象を設定する（以下、参考画像）
-![image](https://user-images.githubusercontent.com/78057723/116847700-09517480-ac26-11eb-9a5b-38f72fbd4f38.png)
+<img src="https://user-images.githubusercontent.com/78057723/116847700-09517480-ac26-11eb-9a5b-38f72fbd4f38.png" width="320">
 
 1. フィードの追加にて「フィードURL」「チャンネルへの投稿」を設定すると、対象のRSSからだいたい15分おきにチャンネルに対してリンクを投稿する。
 
